@@ -2182,8 +2182,8 @@ footer {
     left: clamp(10px, 2vw, 28px);
     bottom: 18px;
     z-index: 15;
-    width: 112px;
-    height: 176px;
+    width: 76px;
+    height: 120px;
     pointer-events: none;
     opacity: .92;
     filter: drop-shadow(0 5px 5px rgba(0, 0, 0, .2));
@@ -2204,8 +2204,8 @@ footer {
     .scroll-guitarist {
         left: 7px;
         bottom: 12px;
-        width: 88px;
-        height: 138px;
+        width: 60px;
+        height: 96px;
     }
 }
 

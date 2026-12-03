@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071827">
+
+<title>AI Chat — Rijo Varghese</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/chatbot.css">
+</head>
+
+<body class="chatbot-body">
+<header>
+    <div class="container nav">
+        <a class="logo" href="index.html">
+            Rijo <span>•</span> Varghese
+        </a>
+        <a class="chat-back" href="index.html">← Back to portfolio</a>
+    </div>
+</header>
+
+<main class="chat-main">
+    <div class="chat-heading">
+        <div class="eyebrow">Portfolio assistant</div>
+        <h1>Ask me anything.</h1>
+        <p>Ask about Rijo's background and projects, or start a general chat.</p>
+    </div>
+
+    <section class="chat-panel" aria-label="AI chatbot">
+        <div class="chat-panel-header">
+            <div class="chat-status">
+                <span class="chat-status-dot" aria-hidden="true"></span>
+                <div>
+                    <strong>Rijo's AI assistant</strong>
+                    <small>Portfolio details + general chat</small>
+                </div>
+            </div>
+            <button class="chat-clear" id="clearChat" type="button">New chat</button>
+        </div>
+
+        <div
+            class="chat-transcript"
+            id="chatTranscript"
+            role="log"
+            aria-live="polite"
+            aria-relevant="additions text">
+            <div class="chat-message assistant">
+                <span class="chat-author">AI assistant</span>
+                <p>Hi! I can tell you about Rijo's skills, experience, and projects—or help with general questions. What would you like to know?</p>
+            </div>
+        </div>
+
+        <div class="chat-suggestions" id="chatSuggestions" aria-label="Suggested questions">
+            <button type="button" data-prompt="What projects has Rijo built?">Projects</button>
+            <button type="button" data-prompt="Tell me about Rijo's skills and experience.">Skills &amp; experience</button>
+            <button type="button" data-prompt="What is Django used for?">Ask a general question</button>
+        </div>
+
+        <form class="chat-form" id="chatForm">
+            <label class="sr-only" for="chatInput">Your message</label>
+            <textarea
+                id="chatInput"
+                name="message"
+                rows="1"
+                maxlength="2000"
+                placeholder="Write a message..."
+                autocomplete="off"
+                required></textarea>
+            <button class="chat-send" id="sendButton" type="submit">
+                Send <span aria-hidden="true">↗</span>
+            </button>
+        </form>
+
+        <div class="chat-footer">
+            <p id="chatStatus" role="status" aria-live="polite">
+                AI responses can make mistakes. Don’t share sensitive information.
+            </p>
+            <span>Enter to send · Shift + Enter for a new line</span>
+        </div>
+    </section>
+</main>
+
+<script src="js/chatbot.js"></script>
+</body>
+</html>
