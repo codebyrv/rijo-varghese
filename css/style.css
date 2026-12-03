@@ -1286,17 +1286,20 @@ footer {
 .reveal {
     opacity: 0;
 
-    transform: translateY(35px);
+    transform: translateY(28px) scale(.985);
+    filter: blur(4px);
 
     transition:
-        opacity .8s ease,
-        transform .8s ease;
+        opacity .7s ease,
+        transform .7s cubic-bezier(.2,.8,.2,1),
+        filter .7s ease;
 }
 
 .reveal.show {
     opacity: 1;
 
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+    filter: blur(0);
 }
 
 
@@ -2143,4 +2146,91 @@ footer {
     .carousel-grid .project {
         flex-basis: 88%;
     }
+}
+
+.project {
+    transform-style: preserve-3d;
+}
+
+.project.tilt-active:hover {
+    transform:
+        perspective(900px)
+        rotateX(var(--tilt-y, 0deg))
+        rotateY(var(--tilt-x, 0deg))
+        translateY(-5px);
+}
+
+.project::after {
+    background:
+        radial-gradient(
+            260px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+            rgba(255, 255, 255, .13),
+            transparent 70%
+        );
+}
+
+.blob {
+    animation: soft-pulse 4s ease-in-out infinite alternate;
+}
+
+.blob.two {
+    animation-delay: -2s;
+}
+
+.scroll-guitarist {
+    position: fixed;
+    left: clamp(10px, 2vw, 28px);
+    bottom: 18px;
+    z-index: 15;
+    width: 112px;
+    height: 176px;
+    pointer-events: none;
+    opacity: .92;
+    filter: drop-shadow(0 5px 5px rgba(0, 0, 0, .2));
+}
+
+.scroll-guitarist canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes soft-pulse {
+    from { opacity: .48; }
+    to { opacity: .9; }
+}
+
+@media(max-width:520px) {
+    .scroll-guitarist {
+        left: 7px;
+        bottom: 12px;
+        width: 88px;
+        height: 138px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        filter: none;
+        transform: none;
+    }
+
+    .project.tilt-active:hover {
+        transform: none;
+    }
+
 }

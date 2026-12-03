@@ -88,6 +88,15 @@ document
 
 });
 
+document
+.querySelectorAll(".project-grid .project")
+.forEach((card, index) => {
+
+    card.style.transitionDelay =
+        `${Math.min(index * 0.1, 0.3)}s`;
+
+});
+
 
 
 /* =========================
@@ -442,6 +451,52 @@ window.addEventListener("resize", () => {
 });
 
 
+
+/* PROJECT CARD SPOTLIGHT */
+
+const canHover =
+    window.matchMedia(
+        "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+    );
+
+if (canHover.matches) {
+
+    document
+    .querySelectorAll(".project")
+    .forEach(card => {
+
+        card.addEventListener("pointermove", event => {
+
+            const bounds =
+                card.getBoundingClientRect();
+
+            const x =
+                ((event.clientX - bounds.left) / bounds.width) * 100;
+
+            const y =
+                ((event.clientY - bounds.top) / bounds.height) * 100;
+
+            const rotateY =
+                ((x - 50) / 50) * 3;
+
+            const rotateX =
+                ((50 - y) / 50) * 3;
+
+            card.style.setProperty("--pointer-x", `${x}%`);
+            card.style.setProperty("--pointer-y", `${y}%`);
+            card.style.setProperty("--tilt-x", `${rotateY}deg`);
+            card.style.setProperty("--tilt-y", `${rotateX}deg`);
+            card.classList.add("tilt-active");
+
+        });
+
+        card.addEventListener("pointerleave", () => {
+            card.classList.remove("tilt-active");
+        });
+
+    });
+
+}
 
 /* CLICK BANNER */
 
