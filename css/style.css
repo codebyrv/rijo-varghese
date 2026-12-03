@@ -774,6 +774,46 @@ section {
     gap: 20px;
 }
 
+.project-category {
+    margin-top: 65px;
+}
+
+.project-category-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+
+    margin-bottom: 22px;
+}
+
+.project-category-head span {
+    color: var(--gold);
+    font-family: "JetBrains Mono";
+    font-size: 11px;
+}
+
+.project-category-head h3 {
+    font-family: "Fraunces";
+    font-size: clamp(28px, 4vw, 42px);
+}
+
+.github-projects {
+    margin-top: 65px;
+    padding: 38px;
+
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: white;
+}
+
+.github-projects p {
+    max-width: 650px;
+    margin: -4px 0 24px;
+
+    color: var(--muted);
+    line-height: 1.7;
+}
+
 .project {
     position: relative;
 
