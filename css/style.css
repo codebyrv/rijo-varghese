@@ -2123,3 +2123,24 @@ footer {
         display: none;
     }
 }
+
+@media(max-width:850px) {
+    .carousel-grid .project {
+        flex-basis: calc((100% - 20px) / 2);
+    }
+}
+
+@media(max-width:520px) {
+    .project-category-head h3 {
+        font-size: 24px;
+    }
+
+    .carousel-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .carousel-grid .project {
+        flex-basis: 88%;
+    }
+}

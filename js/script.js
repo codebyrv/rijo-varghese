@@ -435,6 +435,12 @@ Object.keys(projectCarousels).forEach(name => {
 
 });
 
+window.addEventListener("resize", () => {
+    Object.keys(projectCarousels).forEach(name =>
+        updateCarouselButtons(name)
+    );
+});
+
 
 
 /* CLICK BANNER */
