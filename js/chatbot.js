@@ -136,11 +136,23 @@ function showWelcome() {
 }
 
 function containsAny(text, terms) {
-    return terms.some(term => text.includes(term));
+    const normalizedText = ` ${normalizeText(text)} `;
+
+    return terms.some(term =>
+        normalizedText.includes(` ${normalizeText(term)} `)
+    );
+}
+
+function normalizeText(value) {
+    return value
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim()
+        .replace(/\s+/g, " ");
 }
 
 function getPortfolioAnswer(question) {
-    const text = question.toLowerCase().replace(/[^a-z0-9\s-]/g, " ").replace(/\s+/g, " ").trim();
+    const text = normalizeText(question);
 
     if (containsAny(text, ["hello", "hi", "hey", "good morning", "good afternoon", "good evening"])) {
         return {
@@ -196,7 +208,7 @@ function getPortfolioAnswer(question) {
         return portfolioFacts.education;
     }
 
-    if (containsAny(text, ["experience", "worked", "work history", "intern", "internship", "company", "job"])) {
+    if (containsAny(text, ["experience", "experiences", "worked", "work history", "professional background", "career", "employment", "previous role", "past role", "intern", "internship", "company", "job"])) {
         return portfolioFacts.experience;
     }
 
