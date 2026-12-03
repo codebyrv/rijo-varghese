@@ -786,6 +786,62 @@ section {
     margin-bottom: 22px;
 }
 
+.project-category-head h3 {
+    flex: 1;
+}
+
+.carousel-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.carousel-btn {
+    width: 42px;
+    height: 42px;
+
+    display: inline-grid;
+    place-items: center;
+
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: white;
+    color: var(--text);
+
+    cursor: pointer;
+    font-size: 18px;
+    transition: .25s;
+}
+
+.carousel-btn:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+    transform: translateY(-2px);
+}
+
+.carousel-btn:disabled {
+    opacity: .35;
+    cursor: default;
+    transform: none;
+}
+
+.project-grid.carousel-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+}
+
+.carousel-grid::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel-grid .project {
+    flex: 0 0 calc((100% - 40px) / 3);
+    scroll-snap-align: start;
+}
+
 .project-category-head span {
     color: var(--gold);
     font-family: "JetBrains Mono";

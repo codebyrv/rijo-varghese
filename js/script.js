@@ -353,6 +353,90 @@ function changeTrack(direction) {
 
 
 
+/* PROJECT CAROUSELS */
+
+const projectCarousels = {
+    live: document.getElementById("live-projects"),
+    academic: document.getElementById("academic-projects")
+};
+
+function updateCarouselButtons(carouselName) {
+
+    const grid = projectCarousels[carouselName];
+
+    if (!grid)
+        return;
+
+    const buttons =
+        document.querySelectorAll(
+            `[data-carousel="${carouselName}"]`
+        );
+
+    const canScrollLeft = grid.scrollLeft > 5;
+    const canScrollRight =
+        grid.scrollLeft + grid.clientWidth <
+        grid.scrollWidth - 5;
+
+    buttons.forEach(button => {
+        const direction =
+            Number(button.dataset.direction);
+
+        button.disabled =
+            direction < 0
+                ? !canScrollLeft
+                : !canScrollRight;
+    });
+
+}
+
+document
+.querySelectorAll(".carousel-btn")
+.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const grid =
+            projectCarousels[button.dataset.carousel];
+
+        if (!grid)
+            return;
+
+        const card = grid.querySelector(".project");
+        const gap = 20;
+        const distance =
+            card ? card.getBoundingClientRect().width + gap : grid.clientWidth;
+
+        grid.scrollBy({
+            left:
+                distance *
+                Number(button.dataset.direction),
+            behavior: "smooth"
+        });
+
+    });
+
+});
+
+Object.keys(projectCarousels).forEach(name => {
+
+    const grid = projectCarousels[name];
+
+    if (!grid)
+        return;
+
+    grid.addEventListener("scroll", () =>
+        updateCarouselButtons(name),
+    { passive: true });
+
+    grid.addEventListener("mouseenter", () =>
+        updateCarouselButtons(name));
+
+    updateCarouselButtons(name);
+
+});
+
+
+
 /* CLICK BANNER */
 
 musicPlayer.addEventListener(
