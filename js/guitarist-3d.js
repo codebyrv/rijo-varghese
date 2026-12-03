@@ -8,6 +8,9 @@ if (!container || !canvas)
     throw new Error("The 3D guitarist container or canvas is missing.");
 
 const scene = new THREE.Scene();
+const isMobileQuality =
+    window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
+const targetFrameInterval = isMobileQuality ? 1000 / 30 : 0;
 const camera = new THREE.PerspectiveCamera(
     35,
     container.clientWidth / container.clientHeight,
@@ -20,39 +23,44 @@ camera.position.set(0, 1.1, 4.5);
 const renderer = new THREE.WebGLRenderer({
     canvas,
     alpha: true,
-    antialias: true
+    antialias: !isMobileQuality,
+    powerPreference: isMobileQuality ? "low-power" : "high-performance"
 });
 
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, isMobileQuality ? 1 : 1.5)
+);
 renderer.setSize(container.clientWidth, container.clientHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.15;
-renderer.shadowMap.enabled = true;
+renderer.shadowMap.enabled = !isMobileQuality;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 scene.add(new THREE.HemisphereLight(0xfff4e8, 0x35414a, 1.7));
 
 const keyLight = new THREE.DirectionalLight(0xffffff, 3);
 keyLight.position.set(3, 5, 5);
-keyLight.castShadow = true;
+keyLight.castShadow = !isMobileQuality;
 scene.add(keyLight);
 
 const rimLight = new THREE.DirectionalLight(0xa7e8c3, 1.4);
 rimLight.position.set(-3, 2, -4);
 scene.add(rimLight);
 
-const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(3, 3),
-    new THREE.ShadowMaterial({
-        color: 0x101417,
-        opacity: 0.18
-    })
-);
-ground.rotation.x = -Math.PI / 2;
-ground.position.y = -1.25;
-ground.receiveShadow = true;
-scene.add(ground);
+if (!isMobileQuality) {
+    const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(3, 3),
+        new THREE.ShadowMaterial({
+            color: 0x101417,
+            opacity: 0.18
+        })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -1.25;
+    ground.receiveShadow = true;
+    scene.add(ground);
+}
 
 const character = new THREE.Group();
 scene.add(character);
@@ -64,6 +72,7 @@ const clock = new THREE.Clock();
 const prefersReducedMotion =
     window.matchMedia("(prefers-reduced-motion: reduce)");
 let animationFrame = 0;
+let lastFrameTime = 0;
 
 const loader = new GLTFLoader();
 const modelUrl = new URL("../models/guitarist-rigged.glb", import.meta.url);
@@ -100,8 +109,8 @@ loader.load(
         guitarist.scale.setScalar(2.5 / size.y);
         guitarist.traverse(object => {
             if (object.isMesh) {
-                object.castShadow = true;
-                object.receiveShadow = true;
+                object.castShadow = !isMobileQuality;
+                object.receiveShadow = !isMobileQuality;
             }
         });
 
@@ -190,6 +199,15 @@ resizeObserver.observe(container);
 function animate() {
     animationFrame = window.requestAnimationFrame(animate);
 
+    const now = performance.now();
+
+    if (
+        targetFrameInterval &&
+        now - lastFrameTime < targetFrameInterval
+    )
+        return;
+
+    lastFrameTime = now;
     const delta = Math.min(clock.getDelta(), 0.05);
 
     if (mixer)
@@ -273,6 +291,16 @@ function handleMotionPreferenceChange() {
 
     startAnimation();
 }
+
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+        window.cancelAnimationFrame(animationFrame);
+        animationFrame = 0;
+        return;
+    }
+
+    startAnimation();
+});
 
 prefersReducedMotion.addEventListener(
     "change",
