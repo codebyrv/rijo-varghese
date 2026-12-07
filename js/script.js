@@ -36,8 +36,10 @@ mobileMenu
 const progress =
 document.getElementById("progress");
 
-window.addEventListener("scroll", () => {
+let scrollFrame = 0;
 
+function updateScrollMotion() {
+    scrollFrame = 0;
     const max =
         document.documentElement.scrollHeight -
         window.innerHeight;
@@ -48,9 +50,30 @@ window.addEventListener("scroll", () => {
     progress.style.transform =
         `scaleX(${value})`;
 
-}, {
-    passive: true
-});
+    const y = window.scrollY;
+    const blobs =
+        document.querySelectorAll(".blob");
+
+    blobs.forEach((blob, index) => {
+        blob.style.setProperty(
+            "--blob-x",
+            `${Math.sin(y * .002 + index) * 14}px`
+        );
+        blob.style.setProperty(
+            "--blob-y",
+            `${y * (index ? -.035 : .02)}px`
+        );
+    });
+}
+
+window.addEventListener("scroll", () => {
+    if (!scrollFrame) {
+        scrollFrame =
+            window.requestAnimationFrame(updateScrollMotion);
+    }
+}, { passive: true });
+
+updateScrollMotion();
 
 
 
@@ -82,10 +105,9 @@ new IntersectionObserver(
 
 document
 .querySelectorAll(".reveal")
-.forEach(element => {
-
+.forEach((element, index) => {
+    element.style.setProperty("--reveal-delay", `${Math.min(index * .04, .16)}s`);
     revealObserver.observe(element);
-
 });
 
 document
@@ -151,31 +173,44 @@ sections.forEach(section =>
 
 
 /* =========================
-   PARALLAX
+   CURSOR GLOW
 ========================= */
 
-const blobs =
-document.querySelectorAll(".blob");
+if (
+    window.matchMedia(
+        "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+    ).matches
+) {
+    const cursorGlow =
+        document.createElement("div");
+    cursorGlow.className = "cursor-glow";
+    document.body.appendChild(cursorGlow);
 
-window.addEventListener("scroll", () => {
+    let cursorX = window.innerWidth / 2;
+    let cursorY = window.innerHeight / 2;
+    let glowX = cursorX;
+    let glowY = cursorY;
 
-    const y =
-        window.scrollY;
+    window.addEventListener("pointermove", event => {
+        cursorX = event.clientX;
+        cursorY = event.clientY;
+        cursorGlow.classList.add("visible");
+    }, { passive: true });
 
-    blobs.forEach((blob, index) => {
-
-        blob.style.transform =
-            `translate3d(
-                ${Math.sin(y * .002 + index) * 14}px,
-                ${y * (index ? -.035 : .02)}px,
-                0
-            )`;
-
+    window.addEventListener("pointerleave", () => {
+        cursorGlow.classList.remove("visible");
     });
 
-}, {
-    passive: true
-});
+    function animateCursorGlow() {
+        glowX += (cursorX - glowX) * .14;
+        glowY += (cursorY - glowY) * .14;
+        cursorGlow.style.transform =
+            `translate3d(${glowX}px, ${glowY}px, 0)`;
+        window.requestAnimationFrame(animateCursorGlow);
+    }
+
+    animateCursorGlow();
+}
 
 
 
