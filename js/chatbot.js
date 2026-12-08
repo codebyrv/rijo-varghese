@@ -98,6 +98,12 @@ const chatMessages = document.getElementById("chatMessages");
 const chatForm = document.getElementById("chatForm");
 const chatInput = document.getElementById("chatInput");
 const clearChatButton = document.getElementById("clearChat");
+const chatWidget = document.getElementById("chatWidget");
+const chatLauncher = document.getElementById("chatLauncher");
+const chatCloseButton = document.getElementById("chatClose");
+const cortanaWave = document.getElementById("cortanaWave");
+let replyTimer;
+let speakingTimer;
 
 function addMessage(text, sender, links) {
     const message = document.createElement("div");
@@ -129,8 +135,13 @@ function addMessage(text, sender, links) {
 }
 
 function showWelcome() {
+    if (!chatMessages)
+        return;
+
     addMessage(
-        "Hi! I'm the portfolio guide. Ask me about Rijo's skills, education, experience, projects, or contact details. Choose a quick question on the left to get started.",
+        chatWidget
+            ? "Hi, I'm Cortana, Rijo's portfolio guide. Ask me about projects, skills, or experience, or try one of the suggestions below."
+            : "Hi, I'm Cortana. I can help you explore Rijo's skills, education, experience, projects, and contact details. What would you like to know?",
         "bot"
     );
 }
@@ -156,7 +167,25 @@ function getPortfolioAnswer(question) {
 
     if (containsAny(text, ["hello", "hi", "hey", "good morning", "good afternoon", "good evening"])) {
         return {
-            text: "Hi! I can help you explore Rijo's portfolio. Ask about his skills, education, experience, projects, or contact details."
+            text: "Hi! I'm Cortana, your guide to Rijo's portfolio. I can tell you about his projects, skills, education, experience, or how to get in touch. What are you curious about?"
+        };
+    }
+
+    if (containsAny(text, ["who is cortana", "about cortana", "cortana from halo", "cortana halo"])) {
+        return {
+            text: "I'm Cortana, a fictional AI from Microsoft's Halo game series and an intelligent companion to Master Chief. Rijo chose me as inspiration for this portfolio assistant. I'm a fan-inspired guide here, not an official Microsoft or Halo product. Thanks for asking!"
+        };
+    }
+
+    if (containsAny(text, ["your name", "who are you", "what are you", "are you cortana", "are you an ai", "are you a bot"])) {
+        return {
+            text: "I'm Cortana, Rijo's portfolio assistant. I can help you explore his work, skills, experience, education, and contact details."
+        };
+    }
+
+    if (containsAny(text, ["what can you do", "how can you help", "help"])) {
+        return {
+            text: "I can guide you through Rijo's portfolio. Ask about his projects, technologies, education, work experience, GitHub, or contact details."
         };
     }
 
@@ -220,7 +249,7 @@ function getPortfolioAnswer(question) {
         return portfolioFacts.github;
     }
 
-    if (containsAny(text, ["who is rijo", "who are you", "about rijo", "tell me about rijo", "about him", "about you", "what do you do", "developer", "location", "where is rijo"])) {
+    if (containsAny(text, ["who is rijo", "about rijo", "tell me about rijo", "about him", "about you", "what do you do", "developer", "location", "where is rijo"])) {
         return portfolioFacts.profile;
     }
 
@@ -232,32 +261,96 @@ function getPortfolioAnswer(question) {
 function askQuestion(question) {
     const trimmedQuestion = question.trim();
 
-    if (!trimmedQuestion)
+    if (!trimmedQuestion || chatForm.querySelector("button").disabled)
         return;
 
     addMessage(trimmedQuestion, "user");
     const answer = getPortfolioAnswer(trimmedQuestion);
-    addMessage(answer.text, "bot", answer.links);
+    const sendButton = chatForm.querySelector("button");
+    const typing = document.createElement("div");
+    typing.className = "typing-indicator";
+    typing.setAttribute("role", "status");
+    typing.setAttribute("aria-label", "Cortana is typing");
+    for (let dot = 0; dot < 3; dot += 1)
+        typing.appendChild(document.createElement("span"));
+
+    chatMessages.setAttribute("aria-busy", "true");
+    chatMessages.appendChild(typing);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    sendButton.disabled = true;
+
+    replyTimer = window.setTimeout(() => {
+        typing.remove();
+        chatMessages.setAttribute("aria-busy", "false");
+        addMessage(answer.text, "bot", answer.links);
+        window.clearTimeout(speakingTimer);
+        setCortanaSpeaking(true);
+        speakingTimer = window.setTimeout(
+            () => setCortanaSpeaking(false),
+            Math.min(Math.max(answer.text.length * 22, 1000), 4000)
+        );
+        sendButton.disabled = false;
+    }, 420);
 }
 
-chatForm.addEventListener("submit", event => {
-    event.preventDefault();
-    askQuestion(chatInput.value);
-    chatInput.value = "";
-    chatInput.focus();
-});
+function setCortanaSpeaking(isSpeaking) {
+    if (!cortanaWave)
+        return;
+
+    cortanaWave.classList.toggle("is-active", isSpeaking);
+}
+
+if (chatForm) {
+    chatForm.addEventListener("submit", event => {
+        event.preventDefault();
+        askQuestion(chatInput.value);
+        chatInput.value = "";
+    });
+}
 
 document.querySelectorAll("[data-question]").forEach(button => {
     button.addEventListener("click", () => {
         askQuestion(button.dataset.question);
-        chatInput.focus();
     });
 });
 
-clearChatButton.addEventListener("click", () => {
-    chatMessages.replaceChildren();
-    showWelcome();
-    chatInput.focus();
+if (clearChatButton) {
+    clearChatButton.addEventListener("click", () => {
+        window.clearTimeout(replyTimer);
+        window.clearTimeout(speakingTimer);
+        setCortanaSpeaking(false);
+        chatForm.querySelector("button").disabled = false;
+        chatMessages.setAttribute("aria-busy", "false");
+        chatMessages.replaceChildren();
+        showWelcome();
+        chatInput.focus();
+    });
+}
+
+function setChatOpen(isOpen) {
+    if (!chatWidget || !chatLauncher)
+        return;
+
+    chatWidget.classList.toggle("is-open", isOpen);
+    chatWidget.setAttribute("aria-hidden", String(!isOpen));
+    chatLauncher.setAttribute("aria-expanded", String(isOpen));
+
+    if (isOpen)
+        chatInput.focus();
+}
+
+if (chatCloseButton) {
+    chatCloseButton.addEventListener("click", () => {
+        setChatOpen(false);
+        chatLauncher.focus();
+    });
+}
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && chatWidget && chatWidget.classList.contains("is-open")) {
+        setChatOpen(false);
+        chatLauncher.focus();
+    }
 });
 
 showWelcome();

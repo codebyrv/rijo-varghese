@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f5f7fb">
-    <title>Portfolio Chat | Rijo Varghese</title>
+    <meta name="theme-color" content="#071827">
+    <title>Cortana | Rijo Varghese Portfolio</title>
+    <link rel="icon" type="image/webp" href="images/cortana2.webp">
     <link rel="stylesheet" href="css/chatbot.css">
 </head>
 <body>
@@ -15,9 +16,9 @@
 
     <main class="page">
         <section class="intro">
-            <p class="eyebrow">Portfolio guide</p>
-            <h1>Ask about my work.</h1>
-            <p>Get quick answers about my projects, experience, skills, and ways to get in touch.</p>
+            <p class="eyebrow">Portfolio intelligence · online</p>
+            <h1>Hi, I'm Cortana.</h1>
+            <p>Your guide to Rijo's projects, experience, skills, and ways to get in touch. Ask me anything about the portfolio.</p>
         </section>
 
         <div class="chat-layout">
@@ -35,16 +36,22 @@
                     <button class="faq-button" type="button" data-question="Show me the academic projects">Academic projects</button>
                     <button class="faq-button" type="button" data-question="How can I contact Rijo?">Contact details</button>
                     <button class="faq-button" type="button" data-question="Show me Rijo's GitHub">GitHub</button>
+                    <button class="faq-button" type="button" data-question="Who is Cortana?">Who is Cortana?</button>
                 </div>
-                <p class="offline-note">Offline FAQ · Replies use portfolio details only</p>
+                <p class="offline-note">Portfolio knowledge base · I answer using Rijo's portfolio details</p>
             </aside>
 
-            <section class="chat-panel" aria-label="Portfolio chatbot">
+            <section class="chat-panel" aria-label="Chat with Cortana">
                 <div class="chat-heading">
-                    <div class="bot-avatar" aria-hidden="true">RV</div>
+                    <div class="bot-avatar cortana-avatar" aria-hidden="true">
+                        <img src="images/cortana2.webp" alt="">
+                    </div>
                     <div>
-                        <h2>Portfolio assistant</h2>
-                        <p><span class="status-dot"></span> Ready to help</p>
+                        <h2 class="cortana-name">
+                            Cortana
+                            <span class="speaking-wave" id="cortanaWave" aria-hidden="true"><i></i><i></i><i></i></span>
+                        </h2>
+                        <p><span class="status-dot"></span> Portfolio assistant · ready</p>
                     </div>
                     <button class="clear-button" id="clearChat" type="button">Clear chat</button>
                 </div>
@@ -52,18 +59,18 @@
                 <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-relevant="additions"></div>
 
                 <form class="chat-form" id="chatForm">
-                    <label class="sr-only" for="chatInput">Ask a question about the portfolio</label>
+                    <label class="sr-only" for="chatInput">Ask Cortana about Rijo's portfolio</label>
                     <input
                         id="chatInput"
                         name="message"
                         type="text"
                         maxlength="300"
-                        placeholder="Ask about projects, skills, experience..."
+                        placeholder="Ask Cortana about projects, skills, experience..."
                         autocomplete="off"
                         required>
                     <button class="send-button" type="submit">Send <span aria-hidden="true">↗</span></button>
                 </form>
-                <p class="form-hint">This local FAQ bot does not answer general questions.</p>
+                <p class="form-hint">Cortana answers using details from Rijo's portfolio.</p>
             </section>
         </div>
     </main>
