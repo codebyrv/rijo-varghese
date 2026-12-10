@@ -252,16 +252,14 @@ const musicTracks = [
 
 let playing = false;
 let userPaused = false;
-let currentTrack = "";
+let currentTrackIndex = -1;
 let mutedAutoplay = true;
 
-function chooseRandomTrack() {
-
-    const availableTracks =
-        musicTracks.filter(track => track !== currentTrack);
-
-    currentTrack =
-        availableTracks[Math.floor(Math.random() * availableTracks.length)];
+function loadTrack(index) {
+    currentTrackIndex =
+        (index + musicTracks.length) % musicTracks.length;
+    const currentTrack =
+        musicTracks[currentTrackIndex];
 
     bgAudio.src = `audio/${encodeURIComponent(currentTrack)}`;
     musicTitle.textContent = currentTrack;
@@ -385,11 +383,8 @@ function toggleMusic() {
 
 function changeTrack(direction) {
 
-    chooseRandomTrack();
+    loadTrack(currentTrackIndex + direction);
     userPaused = false;
-
-    if (direction < 0)
-        bgAudio.currentTime = 0;
 
     startMusic();
 
@@ -730,8 +725,7 @@ bgAudio.addEventListener(
     "ended",
     () => {
 
-        chooseRandomTrack();
-        startMusic();
+        changeTrack(1);
 
     }
 );
@@ -786,5 +780,5 @@ const musicSubtitle =
 document.querySelector(".music-subtitle");
 
 bgAudio.muted = true;
-chooseRandomTrack();
+loadTrack(0);
 startMusic();
