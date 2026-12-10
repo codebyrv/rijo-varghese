@@ -247,7 +247,8 @@ const musicTracks = [
     "houseoftherisingsun.mp3",
     "jvke_golden_hour.mp3",
     "River Flows In You  Loveable (MobilesRingtones.com).mp3",
-    "violin.mp3"
+    "violin.mp3",
+    "Bee_Gees_-_Stayn_Alive.mp3"
 ];
 
 let playing = false;
