@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3f1e9">
+<title>Mini Games — Rijo Varghese</title>
+<link rel="icon" type="image/png" href="images/rijo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+<div class="container nav">
+<a class="logo" href="index.html">Rijo <span>•</span> Varghese</a>
+<nav class="navlinks" aria-label="Main navigation">
+<a href="#games">Mini games</a>
+<a class="nav-cta" href="index.html">← Portfolio</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="games-section" id="games">
+<div class="container">
+<div class="section-head">
+<div>
+<div class="eyebrow">A little room to play</div>
+<h1>A break from<br>the scroll.</h1>
+</div>
+<p class="section-intro">
+Ten quick games, built right into the portfolio. Pick one and see how you do.
+</p>
+</div>
+
+<div class="games-grid">
+<article class="game-card">
+<div class="game-number">01</div>
+<h2>Number guess</h2>
+<p>Find the hidden number between 1 and 100.</p>
+<form class="guess-form" id="guessForm">
+<label class="sr-only" for="guessInput">Your guess from 1 to 100</label>
+<input id="guessInput" type="number" min="1" max="100" placeholder="1–100" required>
+<button class="game-button" type="submit">Guess</button>
+</form>
+<p class="game-status" id="guessStatus" aria-live="polite">I'm thinking of a number...</p>
+<button class="game-reset" id="guessReset" type="button">New number ↻</button>
+</article>
+
+<article class="game-card">
+<div class="game-number">02</div>
+<h2>Rock, paper, scissors</h2>
+<p>Pick your move and challenge the computer.</p>
+<div class="game-actions" aria-label="Choose rock, paper, or scissors">
+<button class="game-button rps-choice" type="button" data-choice="rock">✊ Rock</button>
+<button class="game-button rps-choice" type="button" data-choice="paper">✋ Paper</button>
+<button class="game-button rps-choice" type="button" data-choice="scissors">✌️ Scissors</button>
+</div>
+<p class="game-status" id="rpsStatus" aria-live="polite">Your score: 0 · Computer: 0</p>
+</article>
+
+<article class="game-card">
+<div class="game-number">03</div>
+<h2>Memory match</h2>
+<p>Flip cards and find all four matching pairs.</p>
+<div class="memory-grid" id="memoryGrid" aria-label="Memory match cards"></div>
+<p class="game-status" id="memoryStatus" aria-live="polite">Find the matching pairs.</p>
+<button class="game-reset" id="memoryReset" type="button">Shuffle cards ↻</button>
+</article>
+
+<article class="game-card">
+<div class="game-number">04</div>
+<h2>Tic-tac-toe</h2>
+<p>A quick two-player classic. X goes first.</p>
+<div class="tic-grid" id="ticGrid" role="group" aria-label="Tic-tac-toe board"></div>
+<p class="game-status" id="ticStatus" aria-live="polite">X's turn</p>
+<button class="game-reset" id="ticReset" type="button">Restart game ↻</button>
+</article>
+
+<article class="game-card game-card-reaction">
+<div class="game-number">05</div>
+<h2>Reaction time</h2>
+<p>Wait for the green signal, then click as fast as you can.</p>
+<button class="reaction-button" id="reactionButton" type="button">Start test</button>
+<p class="game-status" id="reactionStatus" aria-live="polite">Ready when you are.</p>
+</article>
+
+<article class="game-card">
+<div class="game-number">06</div>
+<h2>Word scramble</h2>
+<p>Unscramble the letters to find the tech-themed word.</p>
+<div class="word-scramble" id="scrambleWord" aria-live="polite"></div>
+<form class="guess-form" id="scrambleForm">
+<label class="sr-only" for="scrambleInput">Your unscrambled word</label>
+<input id="scrambleInput" type="text" autocomplete="off" placeholder="Your answer" required>
+<button class="game-button" type="submit">Check</button>
+</form>
+<p class="game-status" id="scrambleStatus" aria-live="polite">Ready to unscramble?</p>
+<button class="game-reset" id="scrambleReset" type="button">New word ↻</button>
+</article>
+
+<article class="game-card">
+<div class="game-number">07</div>
+<h2>Hangman</h2>
+<p>Guess the hidden word one letter at a time. Six misses allowed.</p>
+<div class="hangman-word" id="hangmanWord" aria-live="polite"></div>
+<div class="letter-grid" id="letterGrid" aria-label="Choose a letter"></div>
+<p class="game-status" id="hangmanStatus" aria-live="polite">Choose a letter to begin.</p>
+<button class="game-reset" id="hangmanReset" type="button">New word ↻</button>
+</article>
+
+<article class="game-card">
+<div class="game-number">08</div>
+<h2>Simon says</h2>
+<p>Watch the sequence, then repeat it in the same order.</p>
+<div class="simon-grid" id="simonGrid" aria-label="Simon Says color pads">
+<button class="simon-pad simon-green" type="button" data-pad="0" aria-label="Green"></button>
+<button class="simon-pad simon-red" type="button" data-pad="1" aria-label="Red"></button>
+<button class="simon-pad simon-yellow" type="button" data-pad="2" aria-label="Yellow"></button>
+<button class="simon-pad simon-blue" type="button" data-pad="3" aria-label="Blue"></button>
+</div>
+<p class="game-status" id="simonStatus" aria-live="polite">Press start to play.</p>
+<button class="game-reset" id="simonStart" type="button">Start game</button>
+</article>
+
+<article class="game-card">
+<div class="game-number">09</div>
+<h2>Math sprint</h2>
+<p>Solve as many quick sums as you can in 20 seconds.</p>
+<div class="math-question" id="mathQuestion" aria-live="polite">Ready?</div>
+<form class="guess-form" id="mathForm">
+<label class="sr-only" for="mathInput">Your answer</label>
+<input id="mathInput" type="number" placeholder="Answer" required disabled>
+<button class="game-button" id="mathSubmit" type="submit" disabled>Submit</button>
+</form>
+<p class="game-status" id="mathStatus" aria-live="polite">Score: 0</p>
+<button class="game-reset" id="mathStart" type="button">Start 20-second sprint</button>
+</article>
+
+<article class="game-card">
+<div class="game-number">10</div>
+<h2>Color match</h2>
+<p>Choose the ink color, not the word. How many can you get in 20 seconds?</p>
+<div class="color-prompt" id="colorPrompt" aria-live="polite">Ready?</div>
+<div class="game-actions color-actions" id="colorActions" aria-label="Choose the ink color">
+<button class="game-button color-choice" type="button" data-color="red" disabled>Red</button>
+<button class="game-button color-choice" type="button" data-color="blue" disabled>Blue</button>
+<button class="game-button color-choice" type="button" data-color="green" disabled>Green</button>
+<button class="game-button color-choice" type="button" data-color="purple" disabled>Purple</button>
+</div>
+<p class="game-status" id="colorStatus" aria-live="polite">Score: 0</p>
+<button class="game-reset" id="colorStart" type="button">Start color match</button>
+</article>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container footer-inner">
+<div>© 2026 Rijo Varghese</div>
+<a href="index.html">Back to portfolio ↗</a>
+</div>
+</footer>
+
+<script src="js/games.js"></script>
+</body>
+</html>
