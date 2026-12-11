@@ -120,6 +120,88 @@ document
 });
 
 
+/* =========================
+   SPLIT TEXT REVEALS
+========================= */
+
+if (window.gsap && window.ScrollTrigger && window.SplitText) {
+    gsap.registerPlugin(ScrollTrigger, SplitText);
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const revealGroups = [
+            {
+                selector: "#heroTitle, .section-head h2, .contact h2",
+                duration: 0.85,
+                stagger: 0.045,
+                start: "top 88%"
+            },
+            {
+                selector: ".job h3, .project h3, .project-category-head h3, .skill-card h3",
+                duration: 0.68,
+                stagger: 0.028,
+                start: "top 90%"
+            },
+            {
+                selector: ".hero-copy, .section-intro, .about-text p, .big-quote, .job p, .project > p, .contact .container > p",
+                duration: 0.72,
+                stagger: 0.014,
+                start: "top 92%"
+            },
+            {
+                selector: ".kicker, .eyebrow, .job-date, .job-company, .project-no",
+                duration: 0.48,
+                stagger: 0.022,
+                start: "top 94%"
+            }
+        ];
+
+        const splitTexts = [];
+        const revealContext = gsap.context(() => {
+            revealGroups.forEach(group => {
+                document.querySelectorAll(group.selector).forEach(element => {
+                    const split = SplitText.create(element, {
+                        type: "words",
+                        mask: "words",
+                        autoSplit: true,
+                        aria: "auto",
+                        onSplit: instance => gsap.fromTo(
+                            instance.words,
+                            {
+                                yPercent: 110,
+                                opacity: 0
+                            },
+                            {
+                                yPercent: 0,
+                                opacity: 1,
+                                duration: group.duration,
+                                stagger: group.stagger,
+                                ease: "power3.out",
+                                scrollTrigger: {
+                                    trigger: element,
+                                    start: group.start,
+                                    once: true
+                                }
+                            }
+                        )
+                    });
+
+                    splitTexts.push(split);
+                });
+            });
+        });
+
+        window.addEventListener("pagehide", () => {
+            revealContext.revert();
+            splitTexts.forEach(split => split.revert());
+        }, { once: true });
+
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => ScrollTrigger.refresh());
+        }
+    }
+}
+
+
 
 /* =========================
    ACTIVE NAV
@@ -233,6 +315,14 @@ document.getElementById("prevMusic");
 const nextMusic =
 document.getElementById("nextMusic");
 
+const themeButtons = [
+    document.getElementById("themeBtn"),
+    document.getElementById("navThemeBtn")
+].filter(Boolean);
+
+const themeAnnouncement =
+    document.getElementById("themeAnnouncement");
+
 const musicClose =
 document.getElementById("musicClose");
 
@@ -255,6 +345,46 @@ let playing = false;
 let userPaused = false;
 let currentTrackIndex = -1;
 let mutedAutoplay = true;
+
+function updateThemeButtons() {
+    const pythonThemeEnabled =
+        document.body.classList.contains("python-theme");
+    const label = pythonThemeEnabled
+        ? "Switch to the original color theme"
+        : "Switch to Python blue and yellow theme";
+
+    themeButtons.forEach(button => {
+        button.setAttribute("aria-pressed", String(pythonThemeEnabled));
+        button.setAttribute("aria-label", label);
+        button.title = label;
+    });
+}
+
+themeButtons.forEach(button => {
+    button.addEventListener("click", event => {
+        event.stopPropagation();
+        const pythonThemeEnabled =
+            document.body.classList.toggle("python-theme");
+        updateThemeButtons();
+
+        if (pythonThemeEnabled) {
+            themeAnnouncement.classList.remove("is-visible");
+            themeAnnouncement.setAttribute("aria-hidden", "false");
+            void themeAnnouncement.offsetWidth;
+            themeAnnouncement.classList.add("is-visible");
+        } else {
+            themeAnnouncement.classList.remove("is-visible");
+            themeAnnouncement.setAttribute("aria-hidden", "true");
+        }
+    });
+});
+
+themeAnnouncement.addEventListener("animationend", () => {
+    themeAnnouncement.classList.remove("is-visible");
+    themeAnnouncement.setAttribute("aria-hidden", "true");
+});
+
+updateThemeButtons();
 
 function loadTrack(index) {
     currentTrackIndex =

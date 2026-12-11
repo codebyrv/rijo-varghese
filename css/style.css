@@ -867,7 +867,7 @@ section {
     max-width: 650px;
     margin: -4px 0 24px;
 
-    color: var(--muted);
+    color: var(--text);
     line-height: 1.7;
 }
 
@@ -1303,36 +1303,6 @@ footer {
     filter: blur(0);
 }
 
-.hero-grid > .reveal:first-child .kicker {
-    animation: hero-in .8s cubic-bezier(.16,1,.3,1) both;
-}
-
-.hero-grid > .reveal:first-child h1 {
-    animation: hero-in .9s cubic-bezier(.16,1,.3,1) .08s both;
-}
-
-.hero-grid > .reveal:first-child .hero-copy {
-    animation: hero-in .9s cubic-bezier(.16,1,.3,1) .16s both;
-}
-
-.hero-grid > .reveal:first-child .actions,
-.hero-grid > .reveal:first-child .meta {
-    animation: hero-in .9s cubic-bezier(.16,1,.3,1) .24s both;
-}
-
-@keyframes hero-in {
-    from {
-        opacity: 0;
-        transform: translateY(18px);
-        filter: blur(5px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-        filter: blur(0);
-    }
-}
-
 .project,
 .skill-card,
 .info-card,
@@ -1590,6 +1560,10 @@ header {
 
 #experience { background: var(--soft); }.job::before { background: var(--gold); box-shadow: 0 0 0 5px var(--soft); }.job-company { color: #bf543f; }
 .projects { background: var(--deep); color: #fffaf1; }.projects .eyebrow { color: var(--blue); }.projects .section-intro { color: #aab4ae; }
+.projects .github-projects,
+.projects .github-projects p {
+    color: #000;
+}
 .project { min-height: 330px; padding: 27px; background: #1b2426; border-color: rgba(255,255,255,.13); border-radius: 5px; }.project:hover { background: #243033; border-color: var(--blue); box-shadow: none; }.project-no { color: var(--gold); }.project h3 { margin-top: 57px; font-size: 30px; }.project p { color: #aab4ae; font-size: 14px; }.tag { color: var(--blue); border: 1px solid rgba(167,232,195,.28); border-radius: 2px; background: transparent; }.project-link { color: #f3c969; }
 
 .skill-card { border-radius: 0; }.skill-card:hover { box-shadow: none; }.skill-list span { border-radius: 2px; background: var(--soft); }
@@ -2888,6 +2862,385 @@ footer {
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     clip-path: inset(50%);
+}
+
+/* Python blue and yellow color theme */
+body.python-theme {
+    --bg: #071a2b;
+    --soft: #0b2942;
+    --text: #f4f7fb;
+    --muted: #b7c9d8;
+    --line: rgba(55, 118, 171, .38);
+    --blue: #3776ab;
+    --deep: #061421;
+    --gold: #ffd43b;
+    --shadow: 0 24px 70px rgba(0, 0, 0, .38);
+
+    background: var(--bg);
+    color: var(--text);
+}
+
+body.python-theme header {
+    background: rgba(7, 26, 43, .9);
+    border-bottom-color: var(--line);
+}
+
+body.python-theme .navlinks a,
+body.python-theme .hero-copy,
+body.python-theme .section-intro,
+body.python-theme .project p,
+body.python-theme .music-subtitle {
+    color: var(--muted);
+}
+
+body.python-theme .navlinks a:hover,
+body.python-theme .navlinks a.active,
+body.python-theme .nav-cta,
+body.python-theme .admin-link {
+    color: var(--text) !important;
+}
+
+.brand-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.nav-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    font: 500 11px "JetBrains Mono", monospace;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.nav-theme-toggle span:first-child {
+    color: var(--gold);
+    font-size: 15px;
+    line-height: 1;
+}
+
+.nav-theme-toggle:hover {
+    border-color: var(--gold);
+}
+
+body.python-theme .logo span,
+body.python-theme .kicker,
+body.python-theme .eyebrow,
+body.python-theme .music-kicker,
+body.python-theme .job-company {
+    color: var(--gold);
+}
+
+body.python-theme .blue,
+body.python-theme .marquee span,
+body.python-theme .project-no,
+body.python-theme .project-link {
+    color: var(--blue);
+}
+
+body.python-theme .hero {
+    background:
+        linear-gradient(90deg, rgba(4, 18, 30, .96) 0%, rgba(4, 18, 30, .82) 42%, rgba(4, 18, 30, .28) 100%),
+        url("../images/pythonmode.png") center / cover no-repeat;
+}
+
+body.python-theme .hero::after {
+    border-color: rgba(55, 118, 171, .52);
+    box-shadow: -40px 35px 0 -1px var(--bg), -40px 35px 0 0 rgba(255, 212, 59, .2);
+}
+
+body.python-theme .blob.one,
+body.python-theme .cursor {
+    background: var(--gold);
+}
+
+body.python-theme .blob.two {
+    background: var(--blue);
+    box-shadow: 0 0 0 17px rgba(55, 118, 171, .22);
+}
+
+body.python-theme .gold {
+    color: var(--gold);
+}
+
+body.python-theme .btn.primary,
+body.python-theme .contact .btn.primary {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #071a2b;
+}
+
+body.python-theme .btn.primary:hover,
+body.python-theme .btn.secondary:hover,
+body.python-theme .contact .btn.primary:hover,
+body.python-theme .contact .btn.secondary:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+}
+
+body.python-theme .terminal {
+    background: rgba(4, 20, 34, .94);
+    border-color: rgba(55, 118, 171, .62);
+    box-shadow: 18px 22px 0 rgba(255, 212, 59, .13), 0 30px 70px rgba(0, 0, 0, .48);
+}
+
+body.python-theme .termbar {
+    background: #0a2b40;
+    border-bottom-color: var(--line);
+}
+
+body.python-theme .dot:first-child,
+body.python-theme .dot:nth-child(2) {
+    background: var(--gold);
+}
+
+body.python-theme .dot:last-of-type {
+    background: var(--blue);
+}
+
+body.python-theme .marquee-wrap,
+body.python-theme .projects {
+    background: #0a2b40;
+    border-color: var(--line);
+}
+
+body.python-theme .photo-section,
+body.python-theme #experience,
+body.python-theme #about,
+body.python-theme #skills {
+    background: var(--bg);
+    color: var(--text);
+}
+
+body.python-theme .portrait-card,
+body.python-theme .info-card,
+body.python-theme .skill-card,
+body.python-theme .project {
+    background: linear-gradient(145deg, #0d3045, #071d2d);
+    border-color: var(--line);
+}
+
+body.python-theme .project:hover,
+body.python-theme .info-card:hover,
+body.python-theme .skill-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 22px 55px rgba(255, 212, 59, .12);
+}
+
+body.python-theme .portrait-placeholder {
+    background:
+        linear-gradient(135deg, rgba(7, 26, 43, .2), rgba(7, 26, 43, .7)),
+        url("../images/computer.jpg") center / cover no-repeat;
+}
+
+body.python-theme .placeholder-icon {
+    border-color: var(--blue);
+}
+
+body.python-theme .portrait-caption,
+body.python-theme .portrait-placeholder small,
+body.python-theme .mini-stats span {
+    color: var(--muted);
+}
+
+body.python-theme .quote-mark,
+body.python-theme .mini-stats strong {
+    color: var(--gold);
+}
+
+body.python-theme .job::before {
+    background: var(--gold);
+    box-shadow: 0 0 0 5px var(--bg);
+}
+
+body.python-theme .skill-list span {
+    background: #0a2b40;
+    border-color: var(--line);
+    color: var(--text);
+}
+
+body.python-theme .tag {
+    color: var(--gold);
+    border-color: rgba(255, 212, 59, .4);
+}
+
+body.python-theme .github-projects {
+    background: var(--soft);
+    border-color: var(--line);
+    color: var(--text);
+}
+
+body.python-theme .github-projects p {
+    color: var(--text);
+}
+
+body.python-theme .contact {
+    background: var(--soft);
+    border-color: var(--line);
+    color: var(--text);
+}
+
+body.python-theme .contact::before {
+    color: rgba(55, 118, 171, .16);
+}
+
+body.python-theme .contact .eyebrow {
+    color: var(--gold);
+}
+
+body.python-theme .contact p {
+    color: var(--muted);
+}
+
+body.python-theme .contact .btn.secondary {
+    background: transparent;
+    border-color: var(--blue);
+    color: var(--text);
+}
+
+body.python-theme footer {
+    background: #04121e;
+    color: var(--muted);
+}
+
+body.python-theme .music-player {
+    background: linear-gradient(135deg, #071a2b, #0a2b40 62%, #123a52);
+    border-color: rgba(255, 212, 59, .6);
+}
+
+body.python-theme .music-art {
+    border-color: var(--blue);
+}
+
+body.python-theme .music-progress span,
+body.python-theme .progress {
+    background: var(--gold);
+}
+
+body.python-theme .music-control.play {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+}
+
+body.python-theme .music-control:not(.play) {
+    background: #0a2b40;
+    border-color: var(--line);
+    color: var(--gold);
+}
+
+body.python-theme .music-close {
+    background: var(--deep);
+    border-color: var(--gold);
+    color: var(--text);
+}
+
+body.python-theme .portfolio-chat-panel {
+    border-color: var(--line);
+    background: linear-gradient(155deg, #0d3045, #04121e);
+}
+
+body.python-theme .portfolio-chat-heading {
+    border-bottom-color: var(--line);
+}
+
+body.python-theme .portfolio-chat-avatar {
+    border-color: var(--blue);
+    background: linear-gradient(135deg, rgba(55, 118, 171, .3), rgba(255, 212, 59, .2));
+}
+
+body.python-theme .portfolio-chat-icon-button,
+body.python-theme .portfolio-chat-messages .message.bot {
+    border-color: var(--line);
+    color: var(--text);
+}
+
+body.python-theme .portfolio-chat-messages .message.user,
+body.python-theme .portfolio-chat-form .send-button {
+    background: var(--gold);
+    color: #071a2b;
+}
+
+body.python-theme .portfolio-chat-messages .message-links a,
+body.python-theme .portfolio-chat-prompts button {
+    border-color: var(--line);
+    background: rgba(55, 118, 171, .16);
+    color: #b7d8f1;
+}
+
+body.python-theme .portfolio-chat-prompts button:hover,
+body.python-theme .portfolio-chat-launcher:hover {
+    border-color: var(--gold);
+}
+
+body.python-theme .portfolio-chat-form input {
+    border-color: var(--line);
+}
+
+body.python-theme .portfolio-chat-launcher {
+    border-color: var(--blue);
+    background: linear-gradient(135deg, #123a52, #071a2b);
+}
+
+body.python-theme .mobile-menu {
+    background: rgba(7, 26, 43, .98);
+    border-bottom-color: var(--line);
+}
+
+body.python-theme ::selection {
+    background: var(--gold);
+    color: #071a2b;
+}
+
+body.python-theme :focus-visible {
+    outline-color: var(--gold);
+}
+
+.theme-announcement {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    color: #ffd43b;
+    font-size: clamp(2rem, 7vw, 6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -.045em;
+    text-align: center;
+    text-shadow: 0 0 28px rgba(55, 118, 171, .7);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.theme-announcement.is-visible {
+    visibility: visible;
+    animation: developer-mode-announcement 2.8s ease both;
+}
+
+@keyframes developer-mode-announcement {
+    0% {
+        opacity: 0;
+        transform: translateY(12px) scale(.98);
+    }
+    15%, 72% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-10px) scale(1.01);
+    }
 }
 
 @media (max-width: 850px) {
